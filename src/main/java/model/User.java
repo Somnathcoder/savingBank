@@ -14,8 +14,17 @@ public class User {
     private String email;
     private String password;
 
-    // getters & setters
-    
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public String getEmail() {
         return email;
     }
@@ -32,11 +41,11 @@ public class User {
         this.password = password;
     }
 
-    public String getName() {
-        return name;
+    public Role getRole() {
+        return role;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setRole(Role role) {
+        this.role = role;
     }
 }

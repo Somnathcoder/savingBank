@@ -1,29 +1,27 @@
 package controller;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import dto.AuthResponse;
 import model.User;
-import security.JwtUtil;
 import service.UserService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin
+@CrossOrigin(origins = "http://localhost:4200")
 public class AuthController {
 
-  
-	@Autowired
-	private JwtUtil jwtUtil;
+    @Autowired
+    private UserService service;
 
-	@Autowired
-	private UserService service;
-	
-	@PostMapping("/login")
-	public String login(@RequestBody User user) {
-	    return  service.login(user.getEmail(), user.getPassword());
-	}
-    
+    @PostMapping("/register")
+    public User register(@RequestBody User user) {
+        return service.register(user);
+    }
+
+    @PostMapping("/login")
+    public AuthResponse login(@RequestBody User user) {
+        return service.login(user.getEmail(), user.getPassword());
+    }
 }
-
